@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiSahay – AI Agricultural Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>🌾 KrishiSahay</h1>
+            <p>Your Intelligent AI-Powered Agricultural Expert</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- AI Chatbot Section -->
+        <section id="chat-section" class="card">
+            <h2><span class="icon">🤖</span> KrishiSahay AI Assistant</h2>
+            <div id="chat-container" class="chat-container"></div>
+            <div class="input-group">
+                <input type="text" id="chat-input" placeholder="Ask about farming">
+                <button onclick="voice()" class="btn-icon" title="Speak in Telugu">🎤</button>
+                <button onclick="ask()" class="btn-primary">Ask Expert</button>
+            </div>
+        </section>
+
+        <div class="grid">
+            <!-- District Advice Section -->
+            <section id="district-section" class="card">
+                <h2><span class="icon">📍</span> Regional Advice</h2>
+                <div id="district-output" class="output-area">
+                    <p class="placeholder-text">Enter a district name for personalized farming advice...</p>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="district-input" placeholder="e.g. Warangal, Nalgonda...">
+                    <button onclick="district()" class="btn-primary">Get Advice</button>
+                </div>
+                <div class="district-list">
+                    <small>Popular: Adilabad, Karimnagar, Khammam, Nalgonda, Warangal...</small>
+                </div>
+            </section>
+
+            <!-- Disease Detection Section -->
+            <section id="disease-section" class="card">
+                <h2><span class="icon">📸</span> Disease Detection</h2>
+                <div id="detect-output" class="output-area">
+                    <p class="placeholder-text">Upload a clear photo of a crop leaf...</p>
+                </div>
+                <div class="input-group">
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                    <button onclick="document.getElementById('image-upload').click()" class="btn-secondary">Choose
+                        Image</button>
+                    <button onclick="detect()" class="btn-primary">Identify</button>
+                </div>
+                <div id="image-preview" class="preview-area"></div>
+            </section>
+
+            <!-- Crop Market Price Prediction Section -->
+            <section id="price-section" class="card">
+                <h2><span class="icon">💰</span> Market Price</h2>
+                <div id="price-output" class="output-area">
+                    <p class="placeholder-text">Estimate current market prices for your crop...</p>
+                </div>
+                <div class="input-group vertical">
+                    <input type="text" id="price-crop-input" placeholder="Crop Name (e.g. Rice, Cotton)">
+                    <input type="text" id="price-district-input" placeholder="District Name">
+                    <button onclick="pricePredict()" class="btn-primary">Predict Price</button>
+                </div>
+                <div class="crop-hints">
+                    <small>Rice, Wheat, Cotton, Maize, Turmeric, Chilli, Groundnut</small>
+                </div>
+            </section>
+        </div>
+
+        <!-- Weather Forecast Section -->
+        <section id="weather-section" class="card" style="margin-top: 30px;">
+            <h2><span class="icon">⛅</span> Weather Forecast for Farmers</h2>
+            <div id="weather-output" class="output-area" style="display: none; margin-bottom: 20px;"></div>
+            <div class="input-group">
+                <input type="text" id="weatherDistrict" placeholder="Enter District Name">
+                <button onclick="getWeather()" class="btn-primary">Get Weather Forecast</button>
+            </div>
+        </section>
+
+        <!-- Farmer Profile Dashboard Section -->
+        <section id="profile-section" class="card" style="margin-top: 30px;">
+            <h2><span class="icon">📋</span> Farmer Profile Dashboard</h2>
+            <div id="profile-output" class="output-area" style="display: none; margin-bottom: 20px;"></div>
+            <div class="grid" style="gap: 15px;">
+                <input type="text" id="profile-name" placeholder="Farmer Name">
+                <input type="text" id="profile-mobile" placeholder="Mobile Number">
+                <input type="text" id="profile-district" placeholder="District">
+                <input type="text" id="profile-village" placeholder="Village">
+                <input type="text" id="profile-crop" placeholder="Crop Type (e.g., Rice)">
+                <input type="text" id="profile-land" placeholder="Land Size (e.g., 3 acres)">
+            </div>
+            <div class="input-group" style="margin-top: 20px;">
+                <button onclick="saveProfile()" class="btn-primary">Save Profile</button>
+                <button onclick="loadProfile()" class="btn-secondary">View Profile</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KrishiSahay – Precision Farming through AI Excellence</p>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
